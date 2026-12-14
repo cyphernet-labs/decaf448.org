@@ -61,3 +61,7 @@ This repository is pre-configured for GitHub Pages deployment out of the box:
      - `2606:50c0:8003::153`
    - Optional `CNAME` record for `www` pointing to `cyphernet-labs.github.io`.
    - Enable **Enforce HTTPS** in GitHub Repository → *Settings* → *Pages* once DNS propagates.
+
+## Copyright & License
+
+© 2026 Cyphernet Labs, Institute for Distributed and Cognitive Systems, Switzerland. Licensed under Apache-2.0 / CC-BY-4.0.

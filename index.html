@@ -66,8 +66,8 @@
           <h1>Decaf448<span class="cursor" aria-hidden="true"></span></h1>
           <p class="hero-subtitle">Prime-order 448-bit Goldilocks cryptography: auditable libraries, language wrappers &amp; review tracker</p>
           <p class="hero-byline">
-            Cyphernet Labs &amp; LNP/BP Working Group &middot; Built on IRTF CFRG <code>RFC 9496</code><br>
-            Zero-<code>libc</code> freestanding cores with bindings for Zig, C, Rust, Swift, Kotlin, Python &amp; JS/Wasm
+            by Cyphernet Labs, built on IRTF CFRG RFC 9496<br>
+            Zero-libc freestanding cores; Zig, C, Rust, Swift, Kotlin, Python &amp; JS/Wasm bindings
           </p>
           <div class="btn-row">
             <a class="btn btn-primary" href="libraries.html">Explore libraries →</a>
@@ -139,7 +139,7 @@
               </svg>
             </div>
             <div class="goal-copy">
-              <h3>Exact prime-order group (<code>RFC 9496</code>) &amp; canonical 56-byte keys</h3>
+              <h3>Exact prime-order group (RFC 9496) &amp; canonical 56-byte keys</h3>
               <p>
                 Raw <code>Ed448</code> and <code>X448</code> carry cofactor 4, requiring scalar bit-clamping (which breaks homomorphic <code>BIP-32</code> tweaking) and risking batched vs. single-verifier torsion splits. <code>Decaf448</code> quotients out the cofactor into an exact prime-order group (<code>ℓ ≈ 2<sup>446</sup></code>) with 1-to-1 56-byte encodings and zero Y-parity negation.
               </p>
@@ -221,7 +221,7 @@
           <article class="bento-card bento-core">
             <div>
               <h3>decaf448.zig</h3>
-              <div class="bento-sub">cyphernet-labs / decaf448.zig &middot; Core RFC 9496 Group</div>
+              <div class="bento-sub">cyphernet-labs / decaf448.zig<br/>Core RFC 9496 Group</div>
               <p>Hash- and protocol-agnostic math foundation:</p>
               <ul>
                 <li><strong>1,039 prod SLOC</strong> across 6 Zig files + 101 SLOC in <code>include/decaf448.h</code></li>
@@ -236,9 +236,9 @@
           <article class="bento-card bento-ecdh">
             <div>
               <h3>x448decaf</h3>
-              <div class="bento-sub">cyphernet-labs / x448decaf &middot; Prime-Order ECDH</div>
+              <div class="bento-sub">cyphernet-labs / x448decaf<br/>Prime-Order ECDH</div>
               <p>
-                <strong>318 prod SLOC</strong> implementing symmetric role-free <code>x448decaf-v1</code> key agreement (<code>pk_lo || pk_hi</code>) with length-framed <code>SHAKE256</code> KDF and full sponge zeroization. Exports Zig, C (<code>libx448decaf.a</code>, 3 symbols), <code>no_std</code> Rust, and Python.
+                <strong>318 prod SLOC</strong> implementing symmetric role-free <code>x448decaf-v1</code> key agreement (<code>pk_lo || pk_hi</code>) with length-framed <code>SHAKE256</code> KDF and full sponge zeroization. Exports Zig, C (<code>libx448decaf.a</code>, 3 symbols), no-std Rust, and Python.
               </p>
             </div>
             <a class="bento-link" href="https://github.com/cyphernet-labs/x448decaf" rel="noopener noreferrer">github.com/cyphernet-labs/x448decaf →</a>
@@ -247,9 +247,9 @@
           <article class="bento-card bento-schnorr">
             <div>
               <h3>schnorr448</h3>
-              <div class="bento-sub">BP-WG / schnorr448 &middot; Schnorr, BIP-32 &amp; MuSig2*</div>
+              <div class="bento-sub">BP-WG / schnorr448<br/>Schnorr, BIP-32 &amp; MuSig2*</div>
               <p>
-                <strong>1,621 prod SLOC</strong> implementing hedged SHA-256 Schnorr (112 B), HMAC-SHA256 BIP-32 HD keys (88 B), and BIP-0327 <code>MuSig2*</code>. Exports Zig, C (18 symbols), <code>no_std</code> Rust, Swift 6, Kotlin (Panama FFM), Python (<code>ctypes</code>), and JS/TS (Wasm).
+                <strong>1,621 prod SLOC</strong> implementing hedged SHA-256 Schnorr (112 B), HMAC-SHA256 BIP-32 HD keys (88 B), and BIP-0327 <code>MuSig2*</code>. Exports Zig, C (18 symbols), no-std Rust, Swift 6, Kotlin (Panama FFM), Python (<code>ctypes</code>), and JS/TS (Wasm).
               </p>
             </div>
             <a class="bento-link" href="https://github.com/BP-WG/schnorr448" rel="noopener noreferrer">github.com/BP-WG/schnorr448 →</a>
@@ -591,7 +591,7 @@
             <span>Decaf448</span>
           </div>
           <p>
-            Open-source cryptography ecosystem maintained by Cyphernet Labs &amp; LNP/BP Working Group.
+            Open-source cryptography ecosystem maintained by Cyphernet Labs, Institute for Distributed and Cognitive Systems, Switzerland.
           </p>
         </div>
 
@@ -618,7 +618,7 @@
       </div>
 
       <div class="footer-bottom">
-        <div>© 2026 Cyphernet Labs &amp; LNP/BP Working Group. Apache-2.0 / CC-BY-4.0.</div>
+        <div>© 2026 Cyphernet Labs, Institute for Distributed and Cognitive Systems, Switzerland. Apache-2.0 / CC-BY-4.0.</div>
         <div class="privacy-pill">No JavaScript · No cookies · No trackers</div>
       </div>
     </div>
