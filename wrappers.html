@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Language Wrappers — Decaf448: Zig, C, Rust, Swift, Kotlin, Python &amp; JS/Wasm</title>
+  <meta name="description" content="Complete guide to all exported Decaf448 language wrappers across decaf448.zig, x448decaf, and schnorr448: Zig, C/C++, no_std Rust, Swift 6, Kotlin Panama FFM, Python, and WebAssembly JS/TS.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Decaf448">
+  <meta property="og:url" content="https://decaf448.org/wrappers.html">
+  <meta property="og:title" content="Exported Language Wrappers — Decaf448">
+  <meta property="og:description" content="Explore idiomatic, zero-dependency bindings for Zig, C/C++, Rust (#![no_std]), Swift 6, Kotlin/JVM (Panama FFM), Python 3.9+, and JavaScript/TypeScript (Wasm).">
+  <meta property="og:image" content="https://decaf448.org/assets/img/decaf448-preview.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A hacker-green four-pointed Edwards448 star and Goldilocks ring around a prime-order Decaf core beside the title Decaf448.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Exported Language Wrappers — Decaf448">
+  <meta name="twitter:description" content="Explore idiomatic, zero-dependency bindings for Zig, C/C++, Rust (#![no_std]), Swift 6, Kotlin/JVM (Panama FFM), Python 3.9+, and JavaScript/TypeScript (Wasm).">
+  <meta name="twitter:image" content="https://decaf448.org/assets/img/decaf448-preview.png">
+  <meta name="twitter:image:alt" content="A hacker-green four-pointed Edwards448 star and Goldilocks ring around a prime-order Decaf core beside the title Decaf448.">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="canonical" href="https://decaf448.org/wrappers.html">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-mark" src="assets/img/decaf448-logo.svg" alt="Decaf448" width="30" height="30">
+        <span>Decaf448</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="index.html">Overview</a>
+        <a href="libraries.html">Libraries</a>
+        <a href="wrappers.html" aria-current="page">Wrappers</a>
+        <a href="audits.html">Audits</a>
+        <a href="curve.html">RFC 9496</a>
+        <a class="nav-cta" href="libraries.html#add-your-library">+ Submit PR</a>
+      </nav>
+
+      <details class="mobile-nav">
+        <summary>Menu</summary>
+        <nav class="mobile-nav-panel" aria-label="Mobile navigation">
+          <a href="index.html">Overview</a>
+          <a href="libraries.html">Libraries</a>
+          <a href="wrappers.html" aria-current="page">Wrappers</a>
+          <a href="audits.html">Audits</a>
+          <a href="curve.html">RFC 9496</a>
+          <a href="libraries.html#add-your-library">Add Library</a>
+        </nav>
+      </details>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <h1>Exported Language Wrappers</h1>
+        <p>
+          All 15 exported modules, crates, static archives, and language SDKs across <a href="https://github.com/cyphernet-labs/decaf448.zig" rel="noopener noreferrer"><code>decaf448.zig</code></a>, <a href="https://github.com/cyphernet-labs/x448decaf" rel="noopener noreferrer"><code>x448decaf</code></a>, and <a href="https://github.com/BP-WG/schnorr448" rel="noopener noreferrer"><code>schnorr448</code></a>—backed by a single freestanding Zig core.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="code-explorer">
+      <div class="container">
+        <div class="section-head">
+          <h2>Interactive 7-language explorer</h2>
+          <p class="section-intro">
+            Pure-CSS tab switcher (zero JavaScript): inspect idiomatic usage and secret-hygiene invariants for each exported language target.
+          </p>
+        </div>
+
+        <div class="css-tabs">
+          <input class="tab-radio" type="radio" name="lang-mode" id="tab-1" checked>
+          <label class="tab-label" for="tab-1">Zig 0.17.1</label>
+
+          <input class="tab-radio" type="radio" name="lang-mode" id="tab-2">
+          <label class="tab-label" for="tab-2">C / C++</label>
+
+          <input class="tab-radio" type="radio" name="lang-mode" id="tab-3">
+          <label class="tab-label" for="tab-3">Rust (#![no_std])</label>
+
+          <input class="tab-radio" type="radio" name="lang-mode" id="tab-4">
+          <label class="tab-label" for="tab-4">Swift 6</label>
+
+          <input class="tab-radio" type="radio" name="lang-mode" id="tab-5">
+          <label class="tab-label" for="tab-5">Kotlin / JVM</label>
+
+          <input class="tab-radio" type="radio" name="lang-mode" id="tab-6">
+          <label class="tab-label" for="tab-6">Python 3.9+</label>
+
+          <input class="tab-radio" type="radio" name="lang-mode" id="tab-7">
+          <label class="tab-label" for="tab-7">JS / TS (Wasm)</label>
+
+          <div class="tab-panel" id="panel-1">
+            <h3>Native Zig Modules (<code>decaf448</code>, <code>x448decaf</code>, <code>schnorr448</code>)</h3>
+            <p class="mb-1">
+              Each repository’s <code>src/root.zig</code> exports <strong>zero</strong> C ABI symbols, so downstream Zig firmware and applications can combine all three modules via <code>build.zig.zon</code> without symbol collisions:
+            </p>
+<pre><code>const decaf448 = @import("decaf448");
+const x448decaf = @import("x448decaf");
+const schnorr448 = @import("schnorr448");
+
+pub fn demo(seed: []const u8, peer_pk: decaf448.PublicKey, digest: schnorr448.Digest) !void {
+    var master = try schnorr448.masterFromSeed(seed);
+    defer {
+        decaf448.zeroize(&amp;master.seckey);
+        decaf448.zeroize(&amp;master.chain_code);
+    }
+
+    // Symmetric prime-order ECDH + hedged Schnorr448 signature with the same key type
+    var shared = try x448decaf.exchange(master.seckey, peer_pk, "channel-v1");
+    defer x448decaf.zeroize(&amp;shared);
+
+    const sig = try schnorr448.sign(master.seckey, digest, null);
+    const xpub = try schnorr448.toExtendedPublic(master);
+    try schnorr448.verify(xpub.pubkey, digest, sig);
+}</code></pre>
+          </div>
+
+          <div class="tab-panel" id="panel-2">
+            <h3>Freestanding C99 / C11 / C++ Static Archives</h3>
+            <p class="mb-1">
+              <code>libdecaf448.a</code> (21 symbols), <code>libx448decaf.a</code> (3 symbols), and <code>libschnorr448.a</code> (18 symbols) share <code>decaf448_seckey_t</code> / <code>decaf448_pubkey_t</code> from <code>include/decaf448.h</code>, require only <code>&lt;stddef.h&gt;</code> + <code>&lt;stdint.h&gt;</code>, and support safe in-place pointer aliasing:
+            </p>
+<pre><code>#include "decaf448.h"
+#include "x448decaf.h"
+#include "schnorr448.h"
+
+int sign_and_agree(
+    schnorr448_sig_t *out_sig,
+    x448decaf_shared_key_t *out_shared,
+    const decaf448_seckey_t *sk,
+    const decaf448_pubkey_t *peer_pk,
+    const schnorr448_digest_t *digest
+) {
+    int rc = schnorr448_sign(out_sig, sk, digest, NULL);
+    if (rc != SCHNORR448_OK) return rc;
+    return x448decaf_exchange(out_shared, sk, peer_pk, (const uint8_t *)"v1", 2);
+}</code></pre>
+          </div>
+
+          <div class="tab-panel" id="panel-3">
+            <h3><code>#![no_std]</code> Rust Workspaces (6 Crates)</h3>
+            <p class="mb-1">
+              Each repository ships a paired raw FFI crate (<code>decaf448-ffi</code>, <code>x448decaf-ffi</code>, <code>schnorr448-ffi</code>) and safe zero-dependency crate (<code>decaf448</code>, <code>x448decaf</code>, <code>schnorr448</code>, MSRV <code>1.85</code>, Edition <code>2024</code>) with redacted <code>Debug</code>, automatic <code>Drop</code> zeroization, and compile-time linear (move-only) <code>musig2::SecNonce</code>:
+            </p>
+<pre><code>use schnorr448::{ChildIndex, Digest, Xprv};
+use x448decaf::KeyPair;
+
+let alice = KeyPair::from_bytes_wide(&amp;[7u8; 112])?;
+let bob   = KeyPair::from_bytes_wide(&amp;[11u8; 112])?;
+assert_eq!(alice.exchange(bob.public_key(), b"ctx")?, bob.exchange(alice.public_key(), b"ctx")?);
+
+let master = Xprv::master_from_seed(&amp;[0x42; 32])?;
+let child  = master.derive_child(ChildIndex::hardened(44)?)?.derive_child(ChildIndex::normal(0)?)?;
+let sig    = child.sign(&amp;[0xAA; 32], None)?;
+child.to_extended_public().verify(&amp;[0xAA; 32], &amp;sig)?;</code></pre>
+          </div>
+
+          <div class="tab-panel" id="panel-4">
+            <h3>Swift 6 Package (<code>schnorr448</code> / <code>import Schnorr448</code>)</h3>
+            <p class="mb-1">
+              Located at <a href="https://github.com/BP-WG/schnorr448/tree/main/swift" rel="noopener noreferrer"><code>BP-WG/schnorr448/swift</code></a>. Uses a 9-target precompiled <code>staticLibrary</code> <code>.artifactbundle</code> in releases (macOS, iOS + Simulators, Linux <code>gnu</code>/<code>musl</code>, zero <code>zig</code> requirement for consumers), enforces noncopyable <code>~Copyable</code> single-use <code>SecNonce</code>, and uses typed <code>throws(Schnorr448Error)</code>:
+            </p>
+<pre><code>import Schnorr448
+
+let master = try ExtendedSecretKey.masterFromSeed(Data(repeating: 0x42, count: 32))
+let child  = try master
+    .deriveChild(.hardened(44))
+    .deriveChild(.normal(7))
+
+let digest = Data(repeating: 0x11, count: 32)
+let sig    = try child.sign(digest: digest)
+try child.toExtendedPublic().verify(digest: digest, signature: sig)</code></pre>
+          </div>
+
+          <div class="tab-panel" id="panel-5">
+            <h3>Kotlin / JVM 22+ Package (<code>org.lnpbp:schnorr448</code>)</h3>
+            <p class="mb-1">
+              Located at <a href="https://github.com/BP-WG/schnorr448/tree/main/kotlin" rel="noopener noreferrer"><code>BP-WG/schnorr448/kotlin</code></a>. Built on OpenJDK 22+ <strong>Project Panama Foreign Function &amp; Memory API</strong> (<code>java.lang.foreign.*</code>) with zero JNI, zero JNA, embedded cross-platform natives in the JAR, and off-heap <code>Arena.ofShared()</code> + <code>Cleaner</code> <code>AutoCloseable</code> secrets:
+            </p>
+<pre><code>import org.lnpbp.schnorr448.ChildIndex
+import org.lnpbp.schnorr448.ExtendedSecretKey
+
+ExtendedSecretKey.masterFromSeed(ByteArray(32) { 0x42 }).use { master -&gt;
+    master.deriveChild(ChildIndex.hardened(44)).use { account -&gt;
+        account.deriveChild(ChildIndex.normal(7)).use { childXprv -&gt;
+            val digest = ByteArray(32) { 0x11 }
+            val sig = childXprv.signHedged(digest, ByteArray(32) { 0xA5.toByte() })
+            childXprv.toExtendedPublic().verify(digest, sig)
+        }
+    }
+}</code></pre>
+          </div>
+
+          <div class="tab-panel" id="panel-6">
+            <h3>Python 3.9+ Packages (<code>decaf448</code>, <code>x448decaf</code>, <code>schnorr448</code>)</h3>
+            <p class="mb-1">
+              <code>decaf448</code> and <code>x448decaf</code> ship native <code>abi3-py39</code> PyO3 + Maturin wheels (with <code>#![forbid(unsafe_code)]</code> in <code>x448decaf</code> and direct key object interop), while <code>schnorr448</code> ships 8 ABI-independent stdlib <code>ctypes</code> <code>py3-none-&lt;platform&gt;</code> wheels:
+            </p>
+<pre><code>import os
+from decaf448 import Tweak
+from x448decaf import KeyPair
+from schnorr448 import ChildIndex, ExtendedSecretKey
+
+# 1. PyO3 decaf448 + x448decaf interoperability
+alice = KeyPair.from_bytes_wide(os.urandom(112))
+bob   = KeyPair.from_bytes_wide(os.urandom(112))
+assert alice.exchange(bob.public_key(), b"v1") == bob.exchange(alice.public_key(), b"v1")
+
+# 2. Zero-dependency ctypes schnorr448
+with ExtendedSecretKey.master_from_seed(bytes([0x42]) * 32) as master:
+    child = master.derive_child(ChildIndex.hardened(44)).derive_child(ChildIndex.normal(7))
+    sig = child.sign_hedged(bytes([0x11]) * 32, bytes([0xA5]) * 32)
+    child.to_extended_public().verify(bytes([0x11]) * 32, sig)</code></pre>
+          </div>
+
+          <div class="tab-panel" id="panel-7">
+            <h3>JavaScript / TypeScript ESM Package (<code>schnorr448</code> Wasm)</h3>
+            <p class="mb-1">
+              Located at <a href="https://github.com/BP-WG/schnorr448/tree/main/js" rel="noopener noreferrer"><code>BP-WG/schnorr448/js</code></a>. Compiles the Zig C ABI to a zero-import <code>wasm32-freestanding</code> module (<code>wasm/schnorr448.wasm</code>, ~66 KB) with full TypeScript <code>.d.ts</code> definitions, isolated <code>ScratchArena</code> linear-memory wiping, and <code>[Symbol.dispose]</code> support for Node.js, Deno, Bun, Browsers, and Edge Workers:
+            </p>
+<pre><code>import { ChildIndex, ExtendedSecretKey } from 'schnorr448';
+
+const seed = new Uint8Array(32).fill(0x42);
+using master = ExtendedSecretKey.masterFromSeed(seed);
+using child  = master.deriveChild(ChildIndex.hardened(44)).deriveChild(ChildIndex.normal(7));
+
+const digest = new Uint8Array(32).fill(0x11);
+const sig    = child.sign(digest);
+child.toExtendedPublic().verify(digest, sig);</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="catalog">
+      <div class="container">
+        <div class="section-head">
+          <h2>Complete wrapper &amp; registry catalog</h2>
+          <p class="section-intro">
+            All exported language bindings, build mechanisms, and distribution targets documented in repository READMEs and <a href="https://github.com/BP-WG/schnorr448/blob/main/docs/publishing.md" rel="noopener noreferrer"><code>docs/publishing.md</code></a>:
+          </p>
+        </div>
+
+        <div class="table-wrap">
+          <table aria-label="Complete catalog of exported Decaf448 wrappers">
+            <thead>
+              <tr>
+                <th scope="col">Repository</th>
+                <th scope="col">Language</th>
+                <th scope="col">Exported Artifact / Package</th>
+                <th scope="col">Registry / Distribution</th>
+                <th scope="col">Memory &amp; Type-Safety Invariants</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><a href="https://github.com/cyphernet-labs/decaf448.zig" rel="noopener noreferrer"><code>decaf448.zig</code></a></td>
+                <td>Zig</td>
+                <td><code>decaf448</code> (<code>src/root.zig</code>)</td>
+                <td><code>build.zig.zon</code> git pkg</td>
+                <td>Zero C exports; <code>defer zeroize</code> on secret scalars</td>
+              </tr>
+              <tr>
+                <td><a href="https://github.com/cyphernet-labs/decaf448.zig" rel="noopener noreferrer"><code>decaf448.zig</code></a></td>
+                <td>C / C++</td>
+                <td><code>libdecaf448.a</code> + <code>include/decaf448.h</code></td>
+                <td><code>zig build</code> / Cortex-M4</td>
+                <td>21 symbols, nullable guards, stack-staged aliasing safety</td>
+              </tr>
+              <tr>
+                <td><a href="https://github.com/cyphernet-labs/decaf448.zig/tree/main/rust" rel="noopener noreferrer"><code>decaf448.zig/rust</code></a></td>
+                <td>Rust</td>
+                <td><code>decaf448-ffi</code> &amp; <code>decaf448</code></td>
+                <td>Cargo (<code>#![no_std]</code>)</td>
+                <td>Operator traits, redacted <code>Debug</code>, automatic <code>Drop</code> wipe</td>
+              </tr>
+              <tr>
+                <td><a href="https://github.com/cyphernet-labs/decaf448.zig/tree/main/python" rel="noopener noreferrer"><code>decaf448.zig/python</code></a></td>
+                <td>Python</td>
+                <td><code>decaf448</code></td>
+                <td>PyPI (Maturin <code>abi3-py39</code>)</td>
+                <td>Native PyO3 extension, PEP 561 <code>.pyi</code> stubs, <code>.zeroize()</code></td>
+              </tr>
+
+              <tr>
+                <td><a href="https://github.com/cyphernet-labs/x448decaf" rel="noopener noreferrer"><code>x448decaf</code></a></td>
+                <td>Zig</td>
+                <td><code>x448decaf</code> (<code>src/root.zig</code>)</td>
+                <td><code>build.zig.zon</code> git pkg</td>
+                <td>Re-exports <code>decaf448</code> keys; full <code>Shake256</code> sponge wipe</td>
+              </tr>
+              <tr>
+                <td><a href="https://github.com/cyphernet-labs/x448decaf" rel="noopener noreferrer"><code>x448decaf</code></a></td>
+                <td>C / C++</td>
+                <td><code>libx448decaf.a</code> + <code>include/x448decaf.h</code></td>
+                <td><code>zig build</code> / Cortex-M4</td>
+                <td>3 symbols, zero collision with <code>libdecaf448.a</code></td>
+              </tr>
+              <tr>
+                <td><a href="https://github.com/cyphernet-labs/x448decaf/tree/main/rust" rel="noopener noreferrer"><code>x448decaf/rust</code></a></td>
+                <td>Rust</td>
+                <td><code>x448decaf-ffi</code> &amp; <code>x448decaf</code></td>
+                <td>Cargo (<code>#![no_std]</code>, 0 alloc)</td>
+                <td><code>SharedKey</code> constant-time <code>Eq</code>, <code>StackSeckey</code> staging wipe</td>
+              </tr>
+              <tr>
+                <td><a href="https://github.com/cyphernet-labs/x448decaf/tree/main/python" rel="noopener noreferrer"><code>x448decaf/python</code></a></td>
+                <td>Python</td>
+                <td><code>x448decaf</code></td>
+                <td>PyPI (Maturin <code>abi3-py39</code>)</td>
+                <td><code>#![forbid(unsafe_code)]</code> PyO3 <code>0.30</code>, swapped-key <code>TypeError</code></td>
+              </tr>
+
+              <tr>
+                <td><a href="https://github.com/BP-WG/schnorr448" rel="noopener noreferrer"><code>schnorr448</code></a></td>
+                <td>Zig</td>
+                <td><code>schnorr448</code> (<code>src/root.zig</code>)</td>
+                <td><code>build.zig.zon</code> git pkg</td>
+                <td>Zero C exports; unconditional <code>SecNonce</code> consumption wipe</td>
+              </tr>
+              <tr>
+                <td><a href="https://github.com/BP-WG/schnorr448" rel="noopener noreferrer"><code>schnorr448</code></a></td>
+                <td>C / C++</td>
+                <td><code>libschnorr448.a</code> + <code>include/schnorr448.h</code></td>
+                <td><code>zig build</code> / Cortex-M4</td>
+                <td>18 symbols, <code>comptime</code> struct layout parity, NULL-safe</td>
+              </tr>
+              <tr>
+                <td><a href="https://github.com/BP-WG/schnorr448/tree/main/rust" rel="noopener noreferrer"><code>schnorr448/rust</code></a></td>
+                <td>Rust</td>
+                <td><code>schnorr448-ffi</code> &amp; <code>schnorr448</code></td>
+                <td>Cargo (<code>#![no_std]</code>)</td>
+                <td>Compile-fail tested move-only linear <code>musig2::SecNonce</code></td>
+              </tr>
+              <tr>
+                <td><a href="https://github.com/BP-WG/schnorr448/tree/main/swift" rel="noopener noreferrer"><code>schnorr448/swift</code></a></td>
+                <td>Swift 6</td>
+                <td><code>schnorr448</code> (module <code>Schnorr448</code>)</td>
+                <td>Swift Pkg Registry (SE-0292) &amp; SPI</td>
+                <td>9-target <code>.artifactbundle</code>, <code>~Copyable</code> <code>SecNonce</code>, <code>SecretBox</code></td>
+              </tr>
+              <tr>
+                <td><a href="https://github.com/BP-WG/schnorr448/tree/main/kotlin" rel="noopener noreferrer"><code>schnorr448/kotlin</code></a></td>
+                <td>Kotlin / JVM</td>
+                <td><code>org.lnpbp:schnorr448</code></td>
+                <td>Sonatype Maven Central Portal</td>
+                <td>JDK 22+ Panama FFM (0 JNI), off-heap <code>Arena</code> + <code>Cleaner</code></td>
+              </tr>
+              <tr>
+                <td><a href="https://github.com/BP-WG/schnorr448/tree/main/python" rel="noopener noreferrer"><code>schnorr448/python</code></a></td>
+                <td>Python</td>
+                <td><code>schnorr448</code></td>
+                <td>PyPI (<code>sdist</code> + 8 <code>py3-none</code> wheels)</td>
+                <td>Zero-dep stdlib <code>ctypes</code>, non-copyable/non-picklable <code>SecNonce</code></td>
+              </tr>
+              <tr>
+                <td><a href="https://github.com/BP-WG/schnorr448/tree/main/js" rel="noopener noreferrer"><code>schnorr448/js</code></a></td>
+                <td>JS / TS</td>
+                <td><code>schnorr448</code> (ESM + <code>.d.ts</code>)</td>
+                <td>npm (<code>wasm/schnorr448.wasm</code>, ~66 KB)</td>
+                <td><code>wasm32-freestanding</code>, <code>ScratchArena</code>, <code>[Symbol.dispose]</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout callout-mint mt-2">
+          <strong>Want to contribute bindings for Go, C#/.NET, Dart/Flutter, Ruby, or Elixir?</strong> Open a pull request in <a href="https://github.com/cyphernet-labs/decaf448.org/compare" rel="noopener noreferrer"><code>cyphernet-labs/decaf448.org</code></a> to list your wrapper here.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="footer-brand-row">
+            <img src="assets/img/decaf448-logo.svg" alt="Decaf448" width="28" height="28">
+            <span>Decaf448</span>
+          </div>
+          <p>
+            Open-source cryptography ecosystem maintained by Cyphernet Labs &amp; LNP/BP Working Group.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Pages</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Overview</a></li>
+            <li><a href="libraries.html">Libraries</a></li>
+            <li><a href="wrappers.html">Language Wrappers</a></li>
+            <li><a href="audits.html">Audits &amp; Self-Reviews</a></li>
+            <li><a href="curve.html">RFC 9496 &amp; Vectors</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Repositories</h4>
+          <ul class="footer-links">
+            <li><a href="https://github.com/cyphernet-labs/decaf448.zig" rel="noopener noreferrer">cyphernet-labs / decaf448.zig</a></li>
+            <li><a href="https://github.com/cyphernet-labs/x448decaf" rel="noopener noreferrer">cyphernet-labs / x448decaf</a></li>
+            <li><a href="https://github.com/BP-WG/schnorr448" rel="noopener noreferrer">BP-WG / schnorr448</a></li>
+            <li><a href="https://github.com/cyphernet-labs/decaf448.org" rel="noopener noreferrer">cyphernet-labs / decaf448.org</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>© 2026 Cyphernet Labs &amp; LNP/BP Working Group. Apache-2.0 / CC-BY-4.0.</div>
+        <div class="privacy-pill">No JavaScript · No cookies · No trackers</div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

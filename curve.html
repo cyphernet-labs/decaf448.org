@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>RFC 9496 Mathematics &amp; Test Vectors — Decaf448</title>
+  <meta name="description" content="Technical reference for RFC 9496 Decaf448 over the Goldilocks prime (2^448 - 2^224 - 1), comparison with secp256k1, Ristretto255, and raw Ed448, and canonical test vectors.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Decaf448">
+  <meta property="og:url" content="https://decaf448.org/curve.html">
+  <meta property="og:title" content="RFC 9496 Mathematics &amp; Vectors — Decaf448">
+  <meta property="og:description" content="Goldilocks prime arithmetic, cofactor-4 quotient group encoding, curve parameter comparisons, and canonical test vectors.">
+  <meta property="og:image" content="https://decaf448.org/assets/img/decaf448-preview.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A hacker-green four-pointed Edwards448 star and Goldilocks ring around a prime-order Decaf core beside the title Decaf448.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="RFC 9496 Mathematics &amp; Vectors — Decaf448">
+  <meta name="twitter:description" content="Goldilocks prime arithmetic, cofactor-4 quotient group encoding, curve parameter comparisons, and canonical test vectors.">
+  <meta name="twitter:image" content="https://decaf448.org/assets/img/decaf448-preview.png">
+  <meta name="twitter:image:alt" content="A hacker-green four-pointed Edwards448 star and Goldilocks ring around a prime-order Decaf core beside the title Decaf448.">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="canonical" href="https://decaf448.org/curve.html">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-mark" src="assets/img/decaf448-logo.svg" alt="Decaf448" width="30" height="30">
+        <span>Decaf448</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="index.html">Overview</a>
+        <a href="libraries.html">Libraries</a>
+        <a href="wrappers.html">Wrappers</a>
+        <a href="audits.html">Audits</a>
+        <a href="curve.html" aria-current="page">RFC 9496</a>
+        <a class="nav-cta" href="index.html#add-your-library">+ Submit PR</a>
+      </nav>
+
+      <details class="mobile-nav">
+        <summary>Menu</summary>
+        <nav class="mobile-nav-panel" aria-label="Mobile navigation">
+          <a href="index.html">Overview</a>
+          <a href="libraries.html">Libraries</a>
+          <a href="wrappers.html">Wrappers</a>
+          <a href="audits.html">Audits</a>
+          <a href="curve.html" aria-current="page">RFC 9496</a>
+          <a href="index.html#add-your-library">Add Library / Audit</a>
+        </nav>
+      </details>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <h1>RFC 9496 &amp; Goldilocks Mathematics</h1>
+        <p>
+          How Mike Hamburg’s <code>Decaf</code> construction (<a href="https://www.rfc-editor.org/rfc/rfc9496" rel="noopener noreferrer"><code>RFC 9496</code></a>) turns the cofactor-4 <code>edwards448</code> curve over the Goldilocks prime into an exact, non-malleable prime-order group.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="comparison">
+      <div class="container">
+        <div class="section-head">
+          <h2>Group &amp; curve comparison</h2>
+        </div>
+
+        <div class="table-wrap">
+          <table aria-label="Comparison of elliptic-curve groups">
+            <thead>
+              <tr>
+                <th scope="col">Parameter</th>
+                <th scope="col"><code>secp256k1</code> (BIP-340)</th>
+                <th scope="col"><code>ristretto255</code> (RFC 9496)</th>
+                <th scope="col">Raw <code>Ed448</code> (RFC 8032)</th>
+                <th scope="col" class="col-highlight"><code>decaf448</code> (RFC 9496)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Base field prime <code>p</code></strong></td>
+                <td><code>2<sup>256</sup> − 2<sup>32</sup> − 977</code></td>
+                <td><code>2<sup>255</sup> − 19</code></td>
+                <td><code>2<sup>448</sup> − 2<sup>224</sup> − 1</code></td>
+                <td class="col-highlight"><strong><code>2<sup>448</sup> − 2<sup>224</sup> − 1</code></strong></td>
+              </tr>
+              <tr>
+                <td><strong>Classical ECDLP work</strong></td>
+                <td>~<code>2<sup>128</sup></code> ops</td>
+                <td>~<code>2<sup>126</sup></code> ops</td>
+                <td>~<code>2<sup>223</sup></code> ops</td>
+                <td class="col-highlight"><strong>~<code>2<sup>223</sup></code> ops (~224-bit class)</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Exposed cofactor</strong></td>
+                <td>1</td>
+                <td>1 (quotient of 8)</td>
+                <td><span class="badge badge-bad">4 (torsion split risk)</span></td>
+                <td class="col-highlight"><span class="badge badge-ok">1 (prime order ℓ ≈ 2<sup>446</sup>)</span></td>
+              </tr>
+              <tr>
+                <td><strong>Canonical element size</strong></td>
+                <td>32 B (x-only) / 33 B</td>
+                <td>32 B</td>
+                <td>57 B</td>
+                <td class="col-highlight"><strong>56 B (canonical bijection)</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Complete addition law</strong></td>
+                <td><span class="badge badge-warn">Secant/tangent split</span></td>
+                <td><span class="badge badge-ok">Complete twisted Edwards</span></td>
+                <td><span class="badge badge-ok">Complete Edwards (a=1)</span></td>
+                <td class="col-highlight"><span class="badge badge-ok">Complete Edwards (d = −39081)</span></td>
+              </tr>
+              <tr>
+                <td><strong>Clamping / Y-parity negation</strong></td>
+                <td>Even-Y negation required</td>
+                <td>None</td>
+                <td><span class="badge badge-bad">Clamping breaks BIP-32</span></td>
+                <td class="col-highlight"><span class="badge badge-ok">None (clean additive tweaks)</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="equations">
+      <div class="container">
+        <div class="section-head">
+          <h2>Core mathematical constants</h2>
+        </div>
+
+        <div class="grid-3">
+          <article class="card card-accent-hacker">
+            <h3>Goldilocks Prime <code>𝔽<sub>p</sub></code></h3>
+            <p>
+              <code>p = 2<sup>448</sup> − 2<sup>224</sup> − 1</code>. Setting <code>ϕ = 2<sup>224</sup></code> satisfies the golden-ratio congruence <code>ϕ<sup>2</sup> ≡ ϕ + 1 (mod p)</code>, enabling 2-way Karatsuba multiplication across <code>16 × 28</code>-bit <code>u32</code> limbs on 32-bit MCUs or <code>8 × 56</code>-bit limbs on 64-bit CPUs.
+            </p>
+          </article>
+
+          <article class="card card-accent-mint">
+            <h3>Untwisted <code>edwards448</code></h3>
+            <p>
+              <code>x<sup>2</sup> + y<sup>2</sup> = 1 + d x<sup>2</sup> y<sup>2</sup></code> with <code>a = +1</code> (square) and <code>d = −39081</code> (non-square in <code>𝔽<sub>p</sub></code>). Because <code>a</code> is square and <code>d</code> is non-square, unified projective addition has <strong>zero exceptional points</strong>.
+            </p>
+          </article>
+
+          <article class="card card-accent-sky">
+            <h3>Prime Order <code>ℓ</code></h3>
+            <p>
+              <code>ℓ = 2<sup>446</sup> − 13818066809895115352007386748515426880336692474882178609894547503885</code>. Decoding rejects values <code>≥ p</code>, odd/negative field elements, and non-squares, guaranteeing a strict 1-to-1 encoding of <code>𝔾</code>.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="vectors">
+      <div class="container">
+        <div class="section-head">
+          <h2>Canonical reference vectors</h2>
+          <p class="section-intro">
+            Quick-check hexadecimal vectors for verifying independent <code>Decaf448</code>, <code>x448decaf-v1</code>, and <code>Schnorr448</code> implementations:
+          </p>
+        </div>
+
+        <div class="accordion-list">
+          <details class="terminal-details" open>
+            <summary>RFC 9496 Appendix B.1 — Identity <code>0⋅G</code>, Generator <code>1⋅G</code> &amp; <code>2⋅G</code></summary>
+            <div class="details-content">
+<pre><code># Identity element I = 0 * G (56 zero bytes):
+B[0] = 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+
+# Canonical RFC 9496 Decaf448 generator G = 1 * G (28 bytes 0x66 || 28 bytes 0x33):
+B[1] = 6666666666666666666666666666666666666666666666666666666633333333333333333333333333333333333333333333333333333333
+
+# Scalar multiple 2 * G (RFC 9496 Appendix B.1):
+B[2] = 223548c28c43977b74923ef7922c7f5719129f66598a363c352a827a92163376a324772c2f14533877b70394052b02c2762297b25274822a</code></pre>
+            </div>
+          </details>
+
+          <details class="terminal-details">
+            <summary>Schnorr448 Test Vector #1 (<code>sk = 1</code>, <code>P = G</code>, <code>m = 0x00^32</code>, <code>aux = 0x00^32</code>)</summary>
+            <div class="details-content">
+<pre><code>sk  = 0100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+pk  = 6666666666666666666666666666666666666666666666666666666633333333333333333333333333333333333333333333333333333333
+m   = 0000000000000000000000000000000000000000000000000000000000000000
+aux = 0000000000000000000000000000000000000000000000000000000000000000
+
+# 112-byte Schnorr448 signature (R || s):
+sig = e6f754bb37ff32c95428fe3eb5b18aba3c63cec1a9997c76b8cf3719c3c49611385e2cdc76760dbd02ae0187841ddba2b8faa1819c6c5960a49daa0a83e9382ade31e7d1ae3ed7e10c0854d9df5fd9bcb9056cfd0d30303d56e9ace610abd8c7f2c442d95acc5aad952e2595d68e5833</code></pre>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="footer-brand-row">
+            <img src="assets/img/decaf448-logo.svg" alt="Decaf448" width="28" height="28">
+            <span>Decaf448</span>
+          </div>
+          <p>
+            Open-source cryptography ecosystem maintained by Cyphernet Labs &amp; LNP/BP Working Group.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Pages</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Overview</a></li>
+            <li><a href="libraries.html">Libraries</a></li>
+            <li><a href="wrappers.html">Language Wrappers</a></li>
+            <li><a href="audits.html">Audits &amp; Self-Reviews</a></li>
+            <li><a href="curve.html">RFC 9496 &amp; Vectors</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Repositories</h4>
+          <ul class="footer-links">
+            <li><a href="https://github.com/cyphernet-labs/decaf448.zig" rel="noopener noreferrer">cyphernet-labs / decaf448.zig</a></li>
+            <li><a href="https://github.com/cyphernet-labs/x448decaf" rel="noopener noreferrer">cyphernet-labs / x448decaf</a></li>
+            <li><a href="https://github.com/BP-WG/schnorr448" rel="noopener noreferrer">BP-WG / schnorr448</a></li>
+            <li><a href="https://github.com/cyphernet-labs/decaf448.org" rel="noopener noreferrer">cyphernet-labs / decaf448.org</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>© 2026 Cyphernet Labs &amp; LNP/BP Working Group. Apache-2.0 / CC-BY-4.0.</div>
+        <div class="privacy-pill">No JavaScript · No cookies · No trackers</div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

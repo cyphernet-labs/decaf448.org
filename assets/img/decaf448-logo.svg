@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <rect width="512" height="512" rx="64" fill="#000000"/>
+
+  <!-- Subtle inner grid rings (Goldilocks 224 / 448 harmonic proportion) -->
+  <circle cx="256" cy="256" r="204" stroke="#11291b" stroke-width="2.5"/>
+  <circle cx="256" cy="256" r="146" stroke="#143522" stroke-width="2" stroke-dasharray="7 7"/>
+
+  <!-- Segmented Goldilocks outer arcs (4 quotient quadrants) -->
+  <path d="M 118.8 97.6 A 208 208 0 0 1 393.2 97.6" stroke="#0f8a3c" stroke-width="10" stroke-linecap="round"/>
+  <path d="M 414.4 118.8 A 208 208 0 0 1 414.4 393.2" stroke="#0f8a3c" stroke-width="10" stroke-linecap="round"/>
+  <path d="M 393.2 414.4 A 208 208 0 0 1 118.8 414.4" stroke="#0f8a3c" stroke-width="10" stroke-linecap="round"/>
+  <path d="M 97.6 393.2 A 208 208 0 0 1 97.6 118.8" stroke="#0f8a3c" stroke-width="10" stroke-linecap="round"/>
+
+  <!-- Diagonal cofactor-4 quotient ticks -->
+  <line x1="126" y1="126" x2="152" y2="152" stroke="#1f5c35" stroke-width="5" stroke-linecap="round"/>
+  <line x1="386" y1="126" x2="360" y2="152" stroke="#1f5c35" stroke-width="5" stroke-linecap="round"/>
+  <line x1="386" y1="386" x2="360" y2="360" stroke="#1f5c35" stroke-width="5" stroke-linecap="round"/>
+  <line x1="126" y1="386" x2="152" y2="360" stroke="#1f5c35" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Edwards448 (x^2 + y^2 = 1 - 39081 x^2 y^2) 4-cusp star: deep emerald outer bevel -->
+  <path d="M 256 42
+           C 276 164, 348 236, 470 256
+           C 348 276, 276 348, 256 470
+           C 236 348, 164 276, 42 256
+           C 164 236, 236 164, 256 42 Z"
+        fill="#0f8a3c"/>
+
+  <!-- Edwards448 4-cusp star: luminous hacker-green inner body -->
+  <path d="M 256 68
+           C 272 174, 338 240, 444 256
+           C 338 272, 272 338, 256 444
+           C 240 338, 174 272, 68 256
+           C 174 240, 240 174, 256 68 Z"
+        fill="#2ee86c"/>
+
+  <!-- Crisp black axis veins radiating from center toward the 4 cusps -->
+  <line x1="256" y1="96" x2="256" y2="416" stroke="#000000" stroke-width="8" stroke-linecap="round"/>
+  <line x1="96" y1="256" x2="416" y2="256" stroke="#000000" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- Central Decaf prime-order core: black vault disc -->
+  <circle cx="256" cy="256" r="66" fill="#000000"/>
+  <circle cx="256" cy="256" r="56" stroke="#0f8a3c" stroke-width="4"/>
+
+  <!-- Iconic Decaf coffee-bean / prime-quotient gem (tilted -28 deg) -->
+  <g transform="rotate(-28 256 256)">
+    <ellipse cx="256" cy="256" rx="34" ry="44" fill="#2ee86c"/>
+    <path d="M 256 208 C 242 232, 270 280, 256 304" stroke="#000000" stroke-width="7.5" stroke-linecap="round" fill="none"/>
+  </g>
+
+  <!-- 4 Cardinal RFC 9496 canonical points -->
+  <circle cx="256" cy="42" r="10" fill="#63f5b0" stroke="#000000" stroke-width="4"/>
+  <circle cx="470" cy="256" r="10" fill="#63f5b0" stroke="#000000" stroke-width="4"/>
+  <circle cx="256" cy="470" r="10" fill="#63f5b0" stroke="#000000" stroke-width="4"/>
+  <circle cx="42" cy="256" r="10" fill="#63f5b0" stroke="#000000" stroke-width="4"/>
+</svg>

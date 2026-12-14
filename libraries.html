@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Libraries — Decaf448: decaf448.zig, x448decaf &amp; schnorr448</title>
+  <meta name="description" content="Technical reference for Decaf448 implementations: cyphernet-labs/decaf448.zig (RFC 9496 group), cyphernet-labs/x448decaf (SHAKE256 ECDH), and BP-WG/schnorr448 (Schnorr, BIP-32, MuSig2*).">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Decaf448">
+  <meta property="og:url" content="https://decaf448.org/libraries.html">
+  <meta property="og:title" content="Decaf448 Libraries — decaf448.zig, x448decaf &amp; schnorr448">
+  <meta property="og:description" content="Source layout, SLOC metrics, C ABI symbols, embedded Cortex-M4 stack footprints, and protocol transcripts for the Decaf448 ecosystem.">
+  <meta property="og:image" content="https://decaf448.org/assets/img/decaf448-preview.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A hacker-green four-pointed Edwards448 star and Goldilocks ring around a prime-order Decaf core beside the title Decaf448.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Decaf448 Libraries — decaf448.zig, x448decaf &amp; schnorr448">
+  <meta name="twitter:description" content="Source layout, SLOC metrics, C ABI symbols, embedded Cortex-M4 stack footprints, and protocol transcripts for the Decaf448 ecosystem.">
+  <meta name="twitter:image" content="https://decaf448.org/assets/img/decaf448-preview.png">
+  <meta name="twitter:image:alt" content="A hacker-green four-pointed Edwards448 star and Goldilocks ring around a prime-order Decaf core beside the title Decaf448.">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="canonical" href="https://decaf448.org/libraries.html">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-mark" src="assets/img/decaf448-logo.svg" alt="Decaf448" width="30" height="30">
+        <span>Decaf448</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="index.html">Overview</a>
+        <a href="libraries.html" aria-current="page">Libraries</a>
+        <a href="wrappers.html">Wrappers</a>
+        <a href="audits.html">Audits</a>
+        <a href="curve.html">RFC 9496</a>
+        <a class="nav-cta" href="#add-your-library">+ Submit PR</a>
+      </nav>
+
+      <details class="mobile-nav">
+        <summary>Menu</summary>
+        <nav class="mobile-nav-panel" aria-label="Mobile navigation">
+          <a href="index.html">Overview</a>
+          <a href="libraries.html" aria-current="page">Libraries</a>
+          <a href="wrappers.html">Wrappers</a>
+          <a href="audits.html">Audits</a>
+          <a href="curve.html">RFC 9496</a>
+          <a href="#add-your-library">Add Library</a>
+        </nav>
+      </details>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <h1>Implementations &amp; Libraries</h1>
+        <p>
+          Minimal, freestanding, zero-<code>libc</code> cryptographic libraries built on <code>RFC 9496</code> <code>Decaf448</code>, structured for end-to-end human review and embedded firmware targets.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="decaf448-zig">
+      <div class="container">
+        <div class="section-head">
+          <h2>1. <code>cyphernet-labs/decaf448.zig</code></h2>
+          <p class="section-intro">
+            Hash- and protocol-agnostic core math library implementing the Goldilocks field, scalar field, complete <code>edwards448</code> curve, <code>RFC 9496</code> <code>Decaf448</code> group, and homomorphic additive key tweaking.
+          </p>
+        </div>
+
+        <div class="spec-meta">
+          <span><strong>Repository:</strong> <a href="https://github.com/cyphernet-labs/decaf448.zig" rel="noopener noreferrer"><code>github.com/cyphernet-labs/decaf448.zig</code></a></span>
+          <span><strong>License:</strong> Apache-2.0 (DCO)</span>
+          <span><strong>Toolchain:</strong> Zig <code>0.17.1</code></span>
+          <span><strong>Prod SLOC:</strong> <code>1,039</code> Zig + <code>101</code> C header</span>
+          <span><strong>Wrappers:</strong> Zig, C/C++, Rust (<code>no_std</code>), Python</span>
+        </div>
+
+        <div class="grid-2 mb-2">
+          <article class="card card-accent-hacker">
+            <h3>Unified 32-bit limb arithmetic</h3>
+            <ul>
+              <li><strong>Goldilocks field <code>𝔽<sub>p</sub></code> (<code>src/field.zig</code>, 292 SLOC):</strong> Radix-<code>2<sup>28</sup></code> <code>[16]u32</code> limbs using golden-ratio Karatsuba multiplication (<code>ϕ<sup>2</sup> ≡ ϕ + 1 mod p</code>) and verified carry-folding.</li>
+              <li><strong>Scalar field <code>ℤ<sub>ℓ</sub></code> (<code>src/scalar.zig</code>, 219 SLOC):</strong> Radix-<code>2<sup>32</sup></code> <code>[14]u32</code> limbs with 3-round 28-limb Solinas folding for 112-byte uniform wide inputs.</li>
+              <li><strong>Zero <code>u128</code> helpers:</strong> Every wide product is strictly <code>u32 × u32 → u64</code> (<code>UMULL</code>/<code>UMLAL</code> on ARM Cortex-M4), eliminating compiler-rt software helpers (<code>__multi3</code>, <code>__udivti3</code>).</li>
+            </ul>
+          </article>
+
+          <article class="card card-accent-mint">
+            <h3>Encapsulated group &amp; C ABI</h3>
+            <ul>
+              <li><strong>RFC 9496 §6 encapsulation (<code>src/decaf448.zig</code>, 176 SLOC):</strong> Projective <code>Point</code> stays module-private; public <code>Element</code> exposes only canonical 56-byte prime-order operations and table-free 446-iteration <code>scalarMul</code>.</li>
+              <li><strong>Homomorphic key tweaking (<code>src/keys.zig</code>, 48 SLOC):</strong> Validates nonzero scalars and non-identity public keys; rejects tweak cancellations that yield zero or <code>ℐ</code>.</li>
+              <li><strong>Freestanding C ABI (<code>src/c_api.zig</code>, 288 SLOC):</strong> 21 stack-staged, aliasing-safe <code>decaf448_*</code> symbols in <code>libdecaf448.a</code> + <code>include/decaf448.h</code>.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="accordion-list">
+          <details class="terminal-details">
+            <summary><code>libdecaf448.a</code> — All 21 exported C ABI symbols &amp; source breakdown</summary>
+            <div class="details-content">
+              <p class="mb-1">
+                <code>src/root.zig</code> (16 SLOC) exports <strong>zero</strong> C symbols for clean Zig composition; <code>src/c_api.zig</code> exports strictly 21 <code>callconv(.c)</code> functions:
+              </p>
+<pre><code>/* Scalar arithmetic mod l (6 symbols) */
+decaf448_scalar_validate, decaf448_scalar_reduce_wide,
+decaf448_scalar_add, decaf448_scalar_sub, decaf448_scalar_mul, decaf448_scalar_neg
+
+/* RFC 9496 Decaf448 prime-order group (9 symbols) */
+decaf448_element_identity, decaf448_element_generator, decaf448_element_validate,
+decaf448_element_equal, decaf448_element_add, decaf448_element_sub,
+decaf448_element_neg, decaf448_element_scalarmul, decaf448_element_scalarmul_base
+
+/* Canonical 56B keys, additive tweaking &amp; memory wiping (6 symbols) */
+decaf448_seckey_validate, decaf448_pubkey_validate, decaf448_pubkey_from_seckey,
+decaf448_seckey_tweak_add, decaf448_pubkey_tweak_add, decaf448_zeroize</code></pre>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="x448decaf">
+      <div class="container">
+        <div class="section-head">
+          <h2>2. <code>cyphernet-labs/x448decaf</code></h2>
+          <p class="section-intro">
+            Cofactor-free, role-symmetric Elliptic Curve Diffie-Hellman (<code>x448decaf-v1</code>) layered directly over <code>decaf448.zig</code> and <code>SHAKE256</code>.
+          </p>
+        </div>
+
+        <div class="spec-meta">
+          <span><strong>Repository:</strong> <a href="https://github.com/cyphernet-labs/x448decaf" rel="noopener noreferrer"><code>github.com/cyphernet-labs/x448decaf</code></a></span>
+          <span><strong>License:</strong> Apache-2.0 (DCO)</span>
+          <span><strong>Submodule:</strong> <code>deps/decaf448</code> (<code>fb9713c0</code>)</span>
+          <span><strong>Prod SLOC:</strong> <code>318</code> Zig + <code>38</code> C header</span>
+          <span><strong>Wrappers:</strong> Zig, C/C++, Rust (<code>no_std</code>), Python</span>
+        </div>
+
+        <div class="grid-2 mb-2">
+          <article class="card card-accent-mint">
+            <h3><code>x448decaf-v1</code> protocol properties</h3>
+            <ul>
+              <li><strong>Role-free commutativity:</strong> Sorts both canonical 56-byte public keys lexicographically in constant time (<code>pk_lo || pk_hi</code>), so <code>exchange(sk_A, pk_B, ctx) == exchange(sk_B, pk_A, ctx)</code>.</li>
+              <li><strong>KDF-only API &amp; length separation:</strong> Never exposes raw unhashed <code>S.encode()</code> curve points; binds <code>u64_le(out_len) || u64_le(ctx.len) || ctx</code> into <code>SHAKE256</code> so 32-byte and 64-byte outputs are independent streams.</li>
+              <li><strong>Tweaked-key compatibility:</strong> Reuses <code>decaf448</code> keys directly so additive HD tweaks commute with ECDH.</li>
+            </ul>
+          </article>
+
+          <article class="card card-accent-sky">
+            <h3>Sponge wiping &amp; Cortex-M4 stack profile</h3>
+            <ul>
+              <li><strong>Full-sponge zeroization:</strong> Wipes parsed scalars, reused <code>Element</code> slots, raw <code>s_bytes</code>, and the entire <code>Shake256</code> state (including the 64 B capacity and 136 B absorb/squeeze buffer left uncleared by standard <code>final()</code>).</li>
+              <li><strong>Zero symbol collisions:</strong> <code>libx448decaf.a</code> exports strictly 3 functions (<code>x448decaf_exchange</code>, <code>x448decaf_derive_key</code>, <code>x448decaf_zeroize</code>).</li>
+              <li><strong>Measured ARM Cortex-M4 peak stack:</strong> <code>4,640 B</code> (~4.53 KiB) in <code>ReleaseSmall</code> and <code>5,052 B</code> (~4.93 KiB) in <code>ReleaseFast</code> (+560 B above <code>decaf448</code>’s <code>sqrtRatioM1</code> baseline via <code>@call(.never_inline, ...)</code> frame isolation).</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="accordion-list">
+          <details class="terminal-details">
+            <summary><code>x448decaf-v1</code> normative transcript &amp; test vector</summary>
+            <div class="details-content">
+<pre><code># SHAKE256 KDF input transcript:
+out[0..out_len] = SHAKE256(
+    "x448decaf-v1"        // 12 B ASCII tag
+ || S.encode()            // 56 B canonical shared Decaf448 element (S != I)
+ || pk_lo                 // 56 B branchless min(pk_self, peer_pk)
+ || pk_hi                 // 56 B branchless max(pk_self, peer_pk)
+ || u64_le(out_len)       //  8 B output byte length (out_len &gt;= 1)
+ || u64_le(context.len)   //  8 B context byte length
+ || context               // arbitrary application context bytes
+)
+
+# Reference vector (sk_A = 2, sk_B = 3, S = 6*G = B[6], context = "", out_len = 32):
+derived_key = a6774ed1479e7cefaa8b01d1e1c730916a3d7e75b05612c6d5b427473082c7d9</code></pre>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="schnorr448">
+      <div class="container">
+        <div class="section-head">
+          <h2>3. <code>BP-WG/schnorr448</code></h2>
+          <p class="section-intro">
+            Hedged deterministic SHA-256 Schnorr signatures, HMAC-SHA256 BIP-32-like hierarchical key derivation, and BIP-0327 <code>MuSig2*</code> multi-signatures over <code>Decaf448</code>.
+          </p>
+        </div>
+
+        <div class="spec-meta">
+          <span><strong>Repository:</strong> <a href="https://github.com/BP-WG/schnorr448" rel="noopener noreferrer"><code>github.com/BP-WG/schnorr448</code></a></span>
+          <span><strong>License:</strong> Apache-2.0 (DCO)</span>
+          <span><strong>Submodule:</strong> <code>deps/decaf448.zig</code> (<code>af7a0c50</code>)</span>
+          <span><strong>Prod SLOC:</strong> <code>1,621</code> Zig + <code>183</code> C header</span>
+          <span><strong>Wrappers:</strong> Zig, C/C++, Rust, Swift 6, Kotlin, Python, JS/Wasm</span>
+        </div>
+
+        <div class="grid-3 mb-2">
+          <article class="card card-accent-hacker">
+            <h3>Hedged Schnorr (<code>53 SLOC</code>)</h3>
+            <p>
+              Produces 112-byte <code>(R || s)</code> signatures over 32-byte digests using BIP-340-style comptime-prehashed tagged SHA-256, <code>aux_rand</code> secret key masking, and 112-byte counter-mode scalar expansion (<code>s ⋅ G == R + e ⋅ P</code>).
+            </p>
+          </article>
+
+          <article class="card card-accent-mint">
+            <h3>HMAC-SHA256 HD Keys (<code>105 SLOC</code>)</h3>
+            <p>
+              88-byte extended keys (56 B key + 32 B chain code) supporting hardened (<code>index ≥ 2<sup>31</sup></code>) and non-hardened derivation plus <code>deriveChildPublicWithTweak</code> for watch-only <code>MuSig2*</code> wallets.
+            </p>
+          </article>
+
+          <article class="card card-accent-sky">
+            <h3>MuSig2* (<code>732 SLOC</code>)</h3>
+            <p>
+              Adapts BIP-0327 to canonical 56-byte Decaf448 points without x-only parity state: key sorting/aggregation, plain additive tweaks, randomized/counter/stateless-last-signer nonces, fault-detecting partial sign, and blame verification.
+            </p>
+          </article>
+        </div>
+
+        <div class="accordion-list">
+          <details class="terminal-details">
+            <summary><code>libschnorr448.a</code> — All 18 exported C ABI symbols &amp; 12 domain-separation tags</summary>
+            <div class="details-content">
+<pre><code>/* Schnorr signatures (2) */
+schnorr448_sign, schnorr448_verify
+
+/* BIP-32-like extended keys (5) */
+schnorr448_bip32_master_from_seed, schnorr448_bip32_xpub_from_xprv,
+schnorr448_bip32_derive_xprv, schnorr448_bip32_derive_xpub, schnorr448_bip32_derive_xpub_tweak
+
+/* MuSig2* multi-signatures (11) */
+schnorr448_musig2_key_sort, schnorr448_musig2_key_agg, schnorr448_musig2_apply_tweak,
+schnorr448_musig2_nonce_gen, schnorr448_musig2_counter_nonce_gen, schnorr448_musig2_nonce_agg,
+schnorr448_musig2_session_init, schnorr448_musig2_partial_sign, schnorr448_musig2_partial_verify,
+schnorr448_musig2_partial_sig_agg, schnorr448_musig2_deterministic_sign
+
+/* 12 Pairwise-distinct domain tags (src/hash.zig) */
+"decaf448/schnorr/aux"       "decaf448/schnorr/nonce"      "decaf448/schnorr/challenge"
+"decaf448/bip32/master"      "decaf448/bip32/tweak"        "decaf448/bip32/chain"
+"decaf448/musig2/keyagg-list" "decaf448/musig2/keyagg-coeff" "decaf448/musig2/aux"
+"decaf448/musig2/nonce"      "decaf448/musig2/noncecoef"   "decaf448/musig2/deterministic-nonce"</code></pre>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="upstream-references">
+      <div class="container">
+        <div class="section-head">
+          <h2>Broader RFC 9496 reference implementations</h2>
+          <p class="section-intro">
+            Independent implementations in the broader cryptographic community useful for differential fuzzing and cross-checking:
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <article class="card card-accent-amber">
+            <h3><code>libdecaf</code> (<code>ed448goldilocks</code>)</h3>
+            <p>
+              Mike Hamburg’s original C/C++ reference implementation of Ed448-Goldilocks and the Decaf cofactor-elimination construction that informed <code>RFC 9496</code>. Recommended in <code>decaf448.zig</code>’s Human Audit Guide as a differential fuzzing oracle.
+            </p>
+            <div class="card-footer-link">
+              <a href="https://sourceforge.net/p/ed448goldilocks/" rel="noopener noreferrer">ed448goldilocks project →</a>
+            </div>
+          </article>
+
+          <article class="card card-accent-sky">
+            <h3>Independent Python 3 Test Oracles</h3>
+            <p>
+              Both <a href="https://github.com/BP-WG/schnorr448/blob/main/tests/reference.py" rel="noopener noreferrer"><code>BP-WG/schnorr448/tests/reference.py</code></a> and the inline oracle in <code>README.md</code> implement affine Edwards448 + RFC 9496 encoding from scratch using only Python bigints, <code>hashlib</code>, and <code>hmac</code> to verify library bytes independently.
+            </p>
+            <div class="card-footer-link">
+              <a href="https://github.com/BP-WG/schnorr448/blob/main/tests/reference.py" rel="noopener noreferrer">tests/reference.py →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="add-your-library">
+      <div class="container">
+        <div class="section-head">
+          <h2>Add your library</h2>
+        </div>
+
+        <article class="support-box">
+          <h3>Register a new Decaf448 library or hardware integration</h3>
+          <p>
+            Maintain a pure-Rust, Go, C#, hardware-wallet (<code>Ledger</code> / <code>Trezor</code> / <code>MyCitadel</code>), formal-verification (<code>jasmin</code> / <code>Vale</code> / <code>Lean 4</code> / <code>Coq</code>), or threshold (<code>FROST</code> / <code>DKG</code>) library over <code>Decaf448</code>? Submit a Pull Request adding an entry to <code>libraries.html</code> and <code>index.html</code>:
+          </p>
+<pre><code># PR checklist for cyphernet-labs/decaf448.org:
+- Name, repository URL, SPDX license, and maintainer/org
+- Supported primitives (RFC 9496 core, RFC 9380 hash2curve, ECDH, Schnorr, MuSig2, FROST)
+- Target environments (std / no_std / bare-metal MCU / Wasm / JVM / Swift)
+- Test vector verification command (RFC 9496 Appendix B.1 &amp; B.2)
+- Current audit status (Unaudited / Self-audited / Independently audited + report link)</code></pre>
+          <div class="endpoint-bar">
+            <div class="endpoint-main">
+              <span class="endpoint-label">Open GitHub PR</span>
+              <code class="endpoint-value">https://github.com/cyphernet-labs/decaf448.org/compare</code>
+            </div>
+            <a class="btn btn-primary endpoint-btn" href="https://github.com/cyphernet-labs/decaf448.org/compare" rel="noopener noreferrer">Add your library via PR →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="footer-brand-row">
+            <img src="assets/img/decaf448-logo.svg" alt="Decaf448" width="28" height="28">
+            <span>Decaf448</span>
+          </div>
+          <p>
+            Open-source cryptography ecosystem maintained by Cyphernet Labs &amp; LNP/BP Working Group.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Pages</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Overview</a></li>
+            <li><a href="libraries.html">Libraries</a></li>
+            <li><a href="wrappers.html">Language Wrappers</a></li>
+            <li><a href="audits.html">Audits &amp; Self-Reviews</a></li>
+            <li><a href="curve.html">RFC 9496 &amp; Vectors</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Repositories</h4>
+          <ul class="footer-links">
+            <li><a href="https://github.com/cyphernet-labs/decaf448.zig" rel="noopener noreferrer">cyphernet-labs / decaf448.zig</a></li>
+            <li><a href="https://github.com/cyphernet-labs/x448decaf" rel="noopener noreferrer">cyphernet-labs / x448decaf</a></li>
+            <li><a href="https://github.com/BP-WG/schnorr448" rel="noopener noreferrer">BP-WG / schnorr448</a></li>
+            <li><a href="https://github.com/cyphernet-labs/decaf448.org" rel="noopener noreferrer">cyphernet-labs / decaf448.org</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>© 2026 Cyphernet Labs &amp; LNP/BP Working Group. Apache-2.0 / CC-BY-4.0.</div>
+        <div class="privacy-pill">No JavaScript · No cookies · No trackers</div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

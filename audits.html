@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Audits &amp; Self-Reviews — Decaf448 Security Assurance Tracker</title>
+  <meta name="description" content="Audit progress, Astra 6.3 Max standards review (audit-astra6.3max-361113.md), human audit guides, disassembly &amp; Valgrind taint checklists, and PR submission for Decaf448 audits.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Decaf448">
+  <meta property="og:url" content="https://decaf448.org/audits.html">
+  <meta property="og:title" content="Security Audits &amp; Self-Reviews — Decaf448">
+  <meta property="og:description" content="Track standards reviews, mathematical bound proofs, human audit guides, and side-channel verification across decaf448.zig, x448decaf, and schnorr448.">
+  <meta property="og:image" content="https://decaf448.org/assets/img/decaf448-preview.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A hacker-green four-pointed Edwards448 star and Goldilocks ring around a prime-order Decaf core beside the title Decaf448.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Security Audits &amp; Self-Reviews — Decaf448">
+  <meta name="twitter:description" content="Track standards reviews, mathematical bound proofs, human audit guides, and side-channel verification across decaf448.zig, x448decaf, and schnorr448.">
+  <meta name="twitter:image" content="https://decaf448.org/assets/img/decaf448-preview.png">
+  <meta name="twitter:image:alt" content="A hacker-green four-pointed Edwards448 star and Goldilocks ring around a prime-order Decaf core beside the title Decaf448.">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="canonical" href="https://decaf448.org/audits.html">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-mark" src="assets/img/decaf448-logo.svg" alt="Decaf448" width="30" height="30">
+        <span>Decaf448</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="index.html">Overview</a>
+        <a href="libraries.html">Libraries</a>
+        <a href="wrappers.html">Wrappers</a>
+        <a href="audits.html" aria-current="page">Audits</a>
+        <a href="curve.html">RFC 9496</a>
+        <a class="nav-cta" href="#add-your-audit">+ Submit Audit</a>
+      </nav>
+
+      <details class="mobile-nav">
+        <summary>Menu</summary>
+        <nav class="mobile-nav-panel" aria-label="Mobile navigation">
+          <a href="index.html">Overview</a>
+          <a href="libraries.html">Libraries</a>
+          <a href="wrappers.html">Wrappers</a>
+          <a href="audits.html" aria-current="page">Audits</a>
+          <a href="curve.html">RFC 9496</a>
+          <a href="#add-your-audit">Add Audit</a>
+        </nav>
+      </details>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <h1>Audit Progress &amp; Self-Reviews</h1>
+        <p>
+          Evidence-based tracking of standards conformance reviews, self-audit guides, mathematical bounds, and remaining assurance gates across the Decaf448 stack.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="assurance-pipeline">
+      <div class="container">
+        <div class="callout callout-coral mb-2">
+          <strong>Keep the production-use warning:</strong> Passing functional conformance tests and AI/self-reviews does <strong>not</strong> establish the absence of vulnerabilities or prove constant-time machine-code execution. None of <code>decaf448.zig</code>, <code>x448decaf</code>, or <code>schnorr448</code> should be used in production until independent human cryptographer reviews and target-CPU side-channel measurements conclude.
+        </div>
+
+        <div class="section-head">
+          <h2>Four-stage assurance model</h2>
+          <p class="section-intro">
+            Each library tracks verification across four distinct gates so functional test counts are never conflated with side-channel or vulnerability sign-off:
+          </p>
+        </div>
+
+        <div class="audit-pipeline">
+          <div class="audit-step">
+            <div class="audit-step-num">Gate 01 &middot; Active</div>
+            <h3>Spec &amp; Math Bounds</h3>
+            <p>Independent recomputation of constants, carry/Solinas overflow proofs, RFC 9496 B.1–B.3 &amp; Python reference parity.</p>
+          </div>
+          <div class="audit-step">
+            <div class="audit-step-num">Gate 02 &middot; Active</div>
+            <h3>Memory &amp; FFI Safety</h3>
+            <p>Null/aliasing atomicity, <code>secureZero</code> stack &amp; sponge wiping, single-use linear <code>SecNonce</code> across 7 languages.</p>
+          </div>
+          <div class="audit-step">
+            <div class="audit-step-num">Gate 03 &middot; Pending</div>
+            <h3>Binary &amp; Taint Check</h3>
+            <p><code>llvm-objdump</code> branch/div inspection + active Linux Valgrind Memcheck (<code>-fvalgrind</code>) secret-flow runs.</p>
+          </div>
+          <div class="audit-step">
+            <div class="audit-step-num">Gate 04 &middot; Open</div>
+            <h3>External Audit &amp; HW</h3>
+            <p>Independent human cryptographer review, differential fuzzing vs <code>libdecaf</code>, and silicon <code>dudect</code> timing runs.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="astra-review">
+      <div class="container">
+        <div class="section-head">
+          <h2>Published Self-Audit #1: Astra 6.3 Max Standards Review</h2>
+          <p class="section-intro">
+            Documented in <a href="https://github.com/BP-WG/schnorr448/blob/main/docs/audit-astra6.3max-361113.md" rel="noopener noreferrer"><code>BP-WG/schnorr448/docs/audit-astra6.3max-361113.md</code></a> (13 December 2026, commit <code>1ea6235</code>).
+          </p>
+        </div>
+
+        <div class="spec-meta">
+          <span><strong>Parent Target:</strong> <code>BP-WG/schnorr448 @ a971e3b1</code></span>
+          <span><strong>Submodule Target:</strong> <code>cyphernet-labs/decaf448.zig @ af7a0c50</code></span>
+          <span><strong>Reference BIPs:</strong> <code>bitcoin/bips @ c1adae92</code> (BIP-32, 340, 327 v1.0.5)</span>
+          <span><strong>Host &amp; Embedded:</strong> Apple Silicon macOS (Zig 0.17.1, Rust 1.100.1, Clang 21) + Cortex-M4 Thumb</span>
+        </div>
+
+        <div class="table-wrap mb-2">
+          <table aria-label="Astra 6.3 Max review validation results">
+            <thead>
+              <tr>
+                <th scope="col">Verification Suite</th>
+                <th scope="col">Observed Result</th>
+                <th scope="col">Coverage &amp; Evidence</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Updated root Zig suites</strong></td>
+                <td><span class="badge badge-ok">194 / 194 passed</span></td>
+                <td>Verified across all 4 modes (<code>Debug</code>, <code>ReleaseSafe</code>, <code>ReleaseFast</code>, <code>ReleaseSmall</code>): 44 protocol, 56 C ABI, 2 dual-library, 9 conformance, 3 field, 36 dep core, 44 dep C ABI.</td>
+              </tr>
+              <tr>
+                <td><strong>Pinned <code>decaf448.zig</code> standalone</strong></td>
+                <td><span class="badge badge-ok">80 / 80 passed</span></td>
+                <td>All 16 RFC 9496 B.1 generator multiples matched; all 21 B.2 invalid encodings rejected; 7 B.3 outputs decoded; all 448 field &amp; 446 scalar bit positions checked.</td>
+              </tr>
+              <tr>
+                <td><strong>Independent Python 3 oracle</strong></td>
+                <td><span class="badge badge-ok">33 / 33 fixtures</span></td>
+                <td><a href="https://github.com/BP-WG/schnorr448/blob/main/tests/reference.py" rel="noopener noreferrer"><code>tests/reference.py</code></a> (pure Python ints + <code>hashlib</code>/<code>hmac</code>, zero Zig/C calls) regenerated <a href="https://github.com/BP-WG/schnorr448/blob/main/tests/profile.txt" rel="noopener noreferrer"><code>tests/profile.txt</code></a> byte-for-byte.</td>
+              </tr>
+              <tr>
+                <td><strong>Rust Cargo workspace</strong></td>
+                <td><span class="badge badge-ok">25 / 25 (std &amp; no_std)</span></td>
+                <td>Passed with default features, <code>--no-default-features</code>, <code>cargo clippy --all-targets</code>, warnings-as-errors rustdoc, and compile-fail linear <code>SecNonce</code> tests.</td>
+              </tr>
+              <tr>
+                <td><strong>C headers &amp; ARM Cortex-M4</strong></td>
+                <td><span class="badge badge-ok">Passed</span></td>
+                <td>Strict Apple Clang syntax checks in <code>C99</code>, <code>C11</code>, and <code>C++17</code>; freestanding Thumb Cortex-M4 cross-compilation in <code>ReleaseFast</code> and <code>ReleaseSmall</code>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid-2">
+          <article class="card card-accent-hacker">
+            <h3>Key technical findings &amp; math bounds</h3>
+            <ul>
+              <li><strong>112-byte vs RFC 9496 §5.4 64-byte wide reduction:</strong> RFC 9496 §5.4 reduces 64 uniform bytes (while §5.3.4 hashes two 56 B strings to curve points). <code>decaf448.zig</code> reduces a 112-byte (896-bit) little-endian integer mod <code>ℓ</code>, yielding total variation distance from uniform <code>r(ℓ − r)/(Nℓ) ≤ ℓ/(4⋅2<sup>896</sup>) &lt; 2<sup>−452</sup></code>. Recommended updating §5.4 doc attribution upstream while preserving wire compatibility.</li>
+              <li><strong>Project-specific Decaf448 wire profile:</strong> Confirmed incompatible wire formats with secp256k1 <code>BIP-340</code> (64 B x-only), <code>BIP-32</code> (HMAC-SHA512), and <code>BIP-327</code>; documented exact protocol differences.</li>
+            </ul>
+          </article>
+
+          <article class="card card-accent-amber">
+            <h3>Open recommendations &amp; scope limits</h3>
+            <ul>
+              <li><strong>Schnorr verifier &amp; self-check alignment:</strong> Consider explicitly rejecting identity commitments (<code>R == ℐ</code>) in <code>verify</code> and adding optional final <code>verify</code> self-check inside single-signer <code>sign</code> (matches <code>BIP-Schnorr448SF</code> / <code>Util</code>).</li>
+              <li><strong>MuSig2 cached-session roster checks:</strong> Callers must build <code>KeyAggContext</code> locally from agreed keys/tweaks and authenticate participant indices.</li>
+              <li><strong>Unverified constant-time lowering:</strong> Native macOS runs did not have active Valgrind instrumentation, so <code>classify</code>/<code>declassify</code> taint tests counted only as functional executions.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="self-audit-docs">
+      <div class="container">
+        <div class="section-head">
+          <h2>Repository Self-Audit Guides &amp; Self-Assessments</h2>
+          <p class="section-intro">
+            Each library embeds structured, bottom-up audit documentation in its repository docs so human reviewers can verify every invariant systematically:
+          </p>
+        </div>
+
+        <div class="grid-3 mb-2">
+          <article class="card card-accent-hacker">
+            <h3><code>decaf448.zig</code> Human Audit Guide</h3>
+            <p>
+              <strong>6 phases (~2–4 hours, 1,039 SLOC):</strong>
+            </p>
+            <ul>
+              <li>Phase 1: Independent Python recomputation of <code>P_LIMBS</code>, <code>l_limbs</code>, <code>c_limbs</code>, <code>SQRT_MINUS_D</code>, <code>GENERATOR_BYTES</code>.</li>
+              <li>Phase 2: <code>field.zig</code> radix-<code>2<sup>28</sup></code> bounds, Karatsuba <code>p2[k] ≥ p0[k]</code> non-underflow, <code>carryFold64</code>, and <code>powP34</code> addition chain.</li>
+              <li>Phase 3–6: 3-round Solinas scalar bounds (<code>X<sub>3</sub> &lt; 2ℓ</code>), complete Edwards448 signs, tweak cancellation, and 21-symbol C ABI parity.</li>
+            </ul>
+            <div class="card-footer-link">
+              <a href="https://github.com/cyphernet-labs/decaf448.zig#human-audit-guide" rel="noopener noreferrer">Read 6-phase guide →</a>
+            </div>
+          </article>
+
+          <article class="card card-accent-mint">
+            <h3><code>schnorr448</code> Human Audit Guide</h3>
+            <p>
+              <strong>7 phases (~2–3 hours, 1,621 SLOC):</strong>
+            </p>
+            <ul>
+              <li>Audits all 12 domain-separation tags, comptime 64 B tag prefixes, and RFC 2104 zeroizing HMAC-SHA256.</li>
+              <li>Verifies unconditional <code>SecNonce</code> stack copy + caller wipe prior to any fallible check in <code>partialSign</code>.</li>
+              <li>Includes a self-contained ~220-line zero-dependency Python 3 <code>ctypes</code> oracle verifying BIP-32 + Schnorr + 3-of-3 MuSig2*.</li>
+            </ul>
+            <div class="card-footer-link">
+              <a href="https://github.com/BP-WG/schnorr448#human-audit-guide" rel="noopener noreferrer">Read 7-phase guide →</a>
+            </div>
+          </article>
+
+          <article class="card card-accent-sky">
+            <h3><code>x448decaf</code> Security Self-Review</h3>
+            <p>
+              <strong>318 SLOC + MCU stack audit:</strong>
+            </p>
+            <ul>
+              <li>Verifies branchless 56-byte lexicographic key sorting (<code>orderPublicKeys</code>) and injective <code>u64_le(out_len) || u64_le(ctx.len)</code> framing.</li>
+              <li>Documents <code>secureZeroShake</code> wiping of the 64 B capacity and 136 B rate buffer on all paths.</li>
+              <li>Measures worst-case Cortex-M4 call-chain stack: <code>4,640 B</code> (<code>ReleaseSmall</code>) / <code>5,052 B</code> (<code>ReleaseFast</code>).</li>
+            </ul>
+            <div class="card-footer-link">
+              <a href="https://github.com/cyphernet-labs/x448decaf#security-properties-memory-hygiene--known-limitations" rel="noopener noreferrer">Read security section →</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="accordion-list">
+          <details class="terminal-details">
+            <summary>Reproduce the Astra 6.3 Max conformance &amp; embedded verification suite</summary>
+            <div class="details-content">
+<pre><code># Inside a clean checkout of BP-WG/schnorr448 with submodule initialized:
+git submodule update --init --recursive
+python3 tests/reference.py
+
+for mode in Debug ReleaseSafe ReleaseFast ReleaseSmall; do
+    zig build test -Doptimize="$mode" --summary all || exit 1
+done
+
+cargo test --workspace --locked
+cargo test --workspace --locked --no-default-features
+cargo clippy --workspace --locked --all-targets
+
+for mode in ReleaseFast ReleaseSmall; do
+    zig build check-embedded -Doptimize="$mode" || exit 1
+    zig build --build-file deps/decaf448.zig/build.zig check-embedded -Doptimize="$mode" || exit 1
+done</code></pre>
+            </div>
+          </details>
+
+          <details class="terminal-details">
+            <summary>Binary symbol, disassembly &amp; Linux Valgrind <code>ctgrind</code> taint commands</summary>
+            <div class="details-content">
+<pre><code># 1. Verify exact C ABI symbol exports &amp; zero u128 / libc leaks:
+zig build -Doptimize=ReleaseFast
+nm -g zig-out/lib/libdecaf448.a
+
+# 2. Disassemble release archive to inspect constant-time lowering &amp; secureZero epilogues:
+llvm-objdump -d zig-out/lib/libdecaf448.a &gt; /tmp/decaf448.asm
+
+# 3. Run active Valgrind Memcheck taint analysis on x86_64/aarch64 Linux:
+zig test -fvalgrind -OReleaseFast --test-no-exec -femit-bin=/tmp/decaf448-test src/root.zig
+valgrind --error-exitcode=1 --track-origins=yes /tmp/decaf448-test</code></pre>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="add-your-audit">
+      <div class="container">
+        <div class="section-head">
+          <h2>Add your audit</h2>
+          <p class="section-intro">
+            Independent peer reviews, formal proofs, side-channel measurements, and negative or positive findings are welcome via Pull Request.
+          </p>
+        </div>
+
+        <article class="support-box support-box-mint">
+          <h3>Publish an audit or verification report</h3>
+          <p>
+            To add an audit entry to <code>decaf448.org</code>, open a Pull Request in <a href="https://github.com/cyphernet-labs/decaf448.org" rel="noopener noreferrer"><code>cyphernet-labs/decaf448.org</code></a> adding a row to the Audit Progress matrix and linking your full report:
+          </p>
+<pre><code># Recommended audit PR metadata:
+- Auditor / researcher / organization (or pseudonymous PGP key fingerprint)
+- Target repository, exact commit SHA(s), and submodule SHA(s)
+- Toolchain &amp; hardware (e.g., Zig 0.17.1, Clang 21, Cortex-M4 / x86_64 / aarch64)
+- Scope covered (Math invariants | Protocol conformance | FFI | Disassembly | Valgrind ctgrind | dudect)
+- Summary of findings, severity ratings, remediation commits, and remaining out-of-scope items
+- Link to public Markdown/PDF report + reproduction scripts</code></pre>
+          <div class="endpoint-bar endpoint-bar-mint">
+            <div class="endpoint-main">
+              <span class="endpoint-label">Open GitHub PR</span>
+              <code class="endpoint-value">https://github.com/cyphernet-labs/decaf448.org/compare</code>
+            </div>
+            <a class="btn btn-primary endpoint-btn" href="https://github.com/cyphernet-labs/decaf448.org/compare" rel="noopener noreferrer">Add your audit via PR →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="footer-brand-row">
+            <img src="assets/img/decaf448-logo.svg" alt="Decaf448" width="28" height="28">
+            <span>Decaf448</span>
+          </div>
+          <p>
+            Open-source cryptography ecosystem maintained by Cyphernet Labs &amp; LNP/BP Working Group.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Pages</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Overview</a></li>
+            <li><a href="libraries.html">Libraries</a></li>
+            <li><a href="wrappers.html">Language Wrappers</a></li>
+            <li><a href="audits.html">Audits &amp; Self-Reviews</a></li>
+            <li><a href="curve.html">RFC 9496 &amp; Vectors</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Repositories</h4>
+          <ul class="footer-links">
+            <li><a href="https://github.com/cyphernet-labs/decaf448.zig" rel="noopener noreferrer">cyphernet-labs / decaf448.zig</a></li>
+            <li><a href="https://github.com/cyphernet-labs/x448decaf" rel="noopener noreferrer">cyphernet-labs / x448decaf</a></li>
+            <li><a href="https://github.com/BP-WG/schnorr448" rel="noopener noreferrer">BP-WG / schnorr448</a></li>
+            <li><a href="https://github.com/cyphernet-labs/decaf448.org" rel="noopener noreferrer">cyphernet-labs / decaf448.org</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>© 2026 Cyphernet Labs &amp; LNP/BP Working Group. Apache-2.0 / CC-BY-4.0.</div>
+        <div class="privacy-pill">No JavaScript · No cookies · No trackers</div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
